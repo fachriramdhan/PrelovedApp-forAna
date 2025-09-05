@@ -1,0 +1,42 @@
+<!-- Popup Modal -->
+<div
+  id="popup-modal"
+  class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50"
+>
+  <div
+    class="bg-white rounded-3xl shadow-2xl w-11/12 max-w-md p-6 transform scale-100"
+  >
+    <!-- Header -->
+    <h2 class="text-2xl font-extrabold text-emerald-600 mb-4 text-center">
+      🛒 Cara Belanja
+    </h2>
+
+    <!-- Content -->
+    <ol
+      class="list-decimal list-inside text-gray-700 space-y-3 text-sm sm:text-base"
+    >
+      <li>
+        <span class="font-semibold">Pilih produk</span> dari katalog favoritmu.
+      </li>
+      <li>
+        <span class="font-semibold">Klik tombol</span> WhatsApp atau Shopee.
+      </li>
+      <li>
+        <span class="font-semibold">Ikuti instruksi</span> pembayaran dengan
+        mudah.
+      </li>
+      <li>
+        <span class="font-semibold">Barang dikirim</span> langsung ke alamat
+        kamu. 🚚
+      </li>
+    </ol>
+
+    <!-- Close Button -->
+    <button
+      class="mt-6 w-full py-3 bg-gradient-to-r from-emerald-500 to-emerald-600 text-white font-semibold rounded-xl shadow-lg hover:from-emerald-600 hover:to-emerald-700 transition-all flex items-center justify-center gap-2"
+      onclick="document.getElementById('popup-modal').style.display='none'"
+    >
+      <i class="fa-solid fa-xmark"></i> Tutup
+    </button>
+  </div>
+</div>

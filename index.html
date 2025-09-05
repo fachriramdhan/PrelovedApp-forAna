@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Racha Endless</title>
+    <meta
+      name="description"
+      content="Website katalog fashion online: pakaian, jaket, sepatu, celana, rok, dan aksesoris. Pemesanan mudah via WhatsApp atau Shopee."
+    />
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+  <body class="min-h-screen bg-gray-50 text-gray-900">
+    <!-- Navbar -->
+    <header class="border-b border-gray-200 bg-white sticky top-0 z-50">
+      <div
+        class="mx-auto max-w-7xl px-4 py-3 flex items-center justify-between"
+      >
+        <!-- Logo -->
+        <a href="#" class="text-xl font-bold text-emerald-600">RachaEndless</a>
+
+        <!-- Search -->
+        <!-- <div class="hidden md:flex flex-1 mx-6">
+          <input
+            type="text"
+            placeholder="Cari produk..."
+            class="w-full rounded-lg border border-gray-300 px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+          />
+        </div> -->
+
+        <!-- Action icons -->
+        <div class="flex items-center gap-4 text-gray-600 relative">
+          <a href="#" class="hover:text-emerald-600 relative">
+            <i class="fa-regular fa-heart text-xl"></i>
+            <!-- Counter -->
+            <span
+              id="cartCount"
+              class="absolute -top-2 -right-3 bg-emerald-600 text-white text-xs px-1.5 py-0.5 rounded-full"
+            >
+              0
+            </span>
+          </a>
+          <!-- Icon User -->
+          <a
+            href="#"
+            class="hover:text-emerald-600 relative"
+            onclick="document.getElementById('popup-user').style.display='flex'"
+          >
+            <i class="fa-regular fa-user text-xl"></i>
+          </a>
+
+          <!-- Popup User -->
+          <div
+            id="popup-user"
+            class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50 hidden"
+          >
+            <div
+              class="bg-white rounded-3xl shadow-2xl w-11/12 max-w-md p-6 transform scale-100"
+            >
+              <!-- Header -->
+              <h2
+                class="text-2xl font-extrabold text-emerald-600 mb-4 text-center"
+              >
+                💌 Pesan Spesial
+              </h2>
+
+              <!-- Content -->
+              <p class="text-gray-700 text-center text-sm sm:text-base">
+                I love you, Ana 💖
+              </p>
+
+              <!-- Close Button -->
+              <button
+                class="mt-6 w-full py-3 bg-gradient-to-r from-emerald-500 to-emerald-600 text-white font-semibold rounded-xl shadow-lg hover:from-emerald-600 hover:to-emerald-700 transition-all flex items-center justify-center gap-2"
+                onclick="document.getElementById('popup-user').style.display='none'"
+              >
+                <i class="fa-solid fa-xmark"></i> Tutup
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- pisahnya disini -->
+      </div>
+    </header>
+
+    <!-- Category -->
+    <section class="mx-auto max-w-7xl px-3 sm:px-4 mt-4">
+      <div
+        class="flex gap-2 overflow-x-auto pb-2 text-sm"
+        id="category-buttons"
+      >
+        <button
+          data-category="all"
+          class="px-4 py-2 rounded-full bg-emerald-100 text-emerald-700 font-medium"
+        >
+          Semua
+        </button>
+        <button
+          data-category="Pakaian"
+          class="px-4 py-2 rounded-full bg-gray-100 hover:bg-gray-200"
+        >
+          Pakaian
+        </button>
+        <button
+          data-category="Jaket"
+          class="px-4 py-2 rounded-full bg-gray-100 hover:bg-gray-200"
+        >
+          Jaket
+        </button>
+        <button
+          data-category="Celana"
+          class="px-4 py-2 rounded-full bg-gray-100 hover:bg-gray-200"
+        >
+          Celana
+        </button>
+        <button
+          data-category="Rok"
+          class="px-4 py-2 rounded-full bg-gray-100 hover:bg-gray-200"
+        >
+          Rok
+        </button>
+        <button
+          data-category="Sepatu"
+          class="px-4 py-2 rounded-full bg-gray-100 hover:bg-gray-200"
+        >
+          Sepatu
+        </button>
+        <button
+          data-category="Aksesoris"
+          class="px-4 py-2 rounded-full bg-gray-100 hover:bg-gray-200"
+        >
+          Aksesoris
+        </button>
+      </div>
+    </section>
+
+    <!-- Banner dengan Gambar Responsif -->
+    <section class="mx-auto max-w-7xl px-3 sm:px-4 mt-6">
+      <div
+        class="relative overflow-hidden rounded-2xl h-40 sm:h-52 md:h-64 flex items-center justify-center text-center shadow-lg"
+      >
+        <!-- Background Image -->
+        <img
+          src="https://img.freepik.com/premium-photo/rack-thrift-store-clothing-background_641503-105273.jpg"
+          alt="Fashion Banner"
+          class="absolute inset-0 w-full h-full object-cover"
+        />
+
+        <!-- Overlay -->
+        <div class="absolute inset-0 bg-black/40"></div>
+
+        <!-- Content -->
+        <div class="relative z-10 text-white px-2">
+          <h2
+            class="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight"
+          >
+            🛍️ RachaEndless — for the endlessly fashionable you
+          </h2>
+        </div>
+      </div>
+    </section>
+
+    <!-- Produk -->
+    <section class="mx-auto max-w-7xl px-3 sm:px-4 mt-6">
+      <h2 class="text-lg font-bold mb-4">Katalog Produk</h2>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="product-list">
+        <!-- Card Produk -->
+        <div
+          data-category="Jaket"
+          class="product bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden"
+        >
+          <img
+            src="https://en.natalys.com/phototheque/natalys.com/8500/large/01W008436A.jpg"
+            alt="Jaket Denim"
+            class="w-full aspect-square object-cover"
+            loading="lazy"
+          />
+          <div class="p-3">
+            <h3 class="text-sm font-semibold line-clamp-1">Jaket Denim</h3>
+            <!-- Harga & Tombol + sejajar -->
+            <div class="flex items-center justify-between mt-1">
+              <p class="text-sm text-gray-600">Rp250.000</p>
+              <button
+                onclick="addToCart()"
+                class="w-7 h-7 flex items-center justify-center rounded-full bg-emerald-500 text-white hover:bg-emerald-600 transition text-xs"
+              >
+                <i class="fa-solid fa-plus"></i>
+              </button>
+            </div>
+
+            <div class="flex gap-2 mt-3">
+              <a
+                href="https://wa.me/6281234567890"
+                target="_blank"
+                class="flex-1 text-center px-2 py-1 bg-emerald-500 text-white rounded text-xs truncate hover:bg-emerald-600 transition"
+              >
+                <i class="fab fa-whatsapp"></i> WhatsApp
+              </a>
+              <a
+                href="https://shopee.co.id"
+                target="_blank"
+                class="flex-1 text-center px-2 py-1 bg-orange-500 text-white rounded text-xs truncate hover:bg-orange-600 transition"
+              >
+                <i class="fa-solid fa-bag-shopping"></i> Shopee
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div
+          data-category="Celana"
+          class="product bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden"
+        >
+          <img
+            src="https://image.hm.com/assets/hm/57/c7/57c723d979c41b240fb04ddc833a95efd9975450.jpg?imwidth=1260"
+            alt="Celana Denim"
+            class="w-full aspect-square object-cover"
+            loading="lazy"
+          />
+          <div class="p-3">
+            <h3 class="text-sm font-semibold line-clamp-1">Celana Denim</h3>
+            <!-- Harga & Tombol + sejajar -->
+            <div class="flex items-center justify-between mt-1">
+              <p class="text-sm text-gray-600">Rp250.000</p>
+              <button
+                onclick="addToCart()"
+                class="w-7 h-7 flex items-center justify-center rounded-full bg-emerald-500 text-white hover:bg-emerald-600 transition text-xs"
+              >
+                <i class="fa-solid fa-plus"></i>
+              </button>
+            </div>
+            <div class="flex gap-2 mt-3">
+              <a
+                href="https://wa.me/6281234567890"
+                target="_blank"
+                class="flex-1 text-center px-2 py-1 bg-emerald-500 text-white rounded text-xs truncate hover:bg-emerald-600 transition"
+              >
+                <i class="fab fa-whatsapp"></i> WhatsApp
+              </a>
+              <a
+                href="https://shopee.co.id"
+                target="_blank"
+                class="flex-1 text-center px-2 py-1 bg-orange-500 text-white rounded text-xs truncate hover:bg-orange-600 transition"
+              >
+                <i class="fa-solid fa-bag-shopping"></i> Shopee
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div
+          data-category="Jaket"
+          class="product bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden"
+        >
+          <img
+            src="https://image.uniqlo.com/UQ/ST3/WesternCommon/imagesgoods/475769/sub/goods_475769_sub14_3x4.jpg?width=600"
+            alt="Jaket Denim Uniqlo"
+            class="w-full aspect-square object-cover"
+            loading="lazy"
+          />
+          <div class="p-3">
+            <h3 class="text-sm font-semibold line-clamp-1">
+              Jaket Denim Uniqlo
+            </h3>
+            <!-- Harga & Tombol + sejajar -->
+            <div class="flex items-center justify-between mt-1">
+              <p class="text-sm text-gray-600">Rp250.000</p>
+              <button
+                onclick="addToCart()"
+                class="w-7 h-7 flex items-center justify-center rounded-full bg-emerald-500 text-white hover:bg-emerald-600 transition text-xs"
+              >
+                <i class="fa-solid fa-plus"></i>
+              </button>
+            </div>
+            <div class="flex gap-2 mt-3">
+              <a
+                href="https://wa.me/6281234567890"
+                target="_blank"
+                class="flex-1 text-center px-2 py-1 bg-emerald-500 text-white rounded text-xs truncate hover:bg-emerald-600 transition"
+              >
+                <i class="fab fa-whatsapp"></i> WhatsApp
+              </a>
+              <a
+                href="https://shopee.co.id"
+                target="_blank"
+                class="flex-1 text-center px-2 py-1 bg-orange-500 text-white rounded text-xs truncate hover:bg-orange-600 transition"
+              >
+                <i class="fa-solid fa-bag-shopping"></i> Shopee
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div
+          data-category="Pakaian"
+          class="product bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden"
+        >
+          <img
+            src="https://image.uniqlo.com/UQ/ST3/AsianCommon/imagesgoods/480768/sub/goods_480768_sub14_3x4.jpg?width=494"
+            alt="Flannel Uniqlo"
+            class="w-full aspect-square object-cover"
+            loading="lazy"
+          />
+          <div class="p-3">
+            <h3 class="text-sm font-semibold line-clamp-1">Flannel Uniqlo</h3>
+            <!-- Harga & Tombol + sejajar -->
+            <div class="flex items-center justify-between mt-1">
+              <p class="text-sm text-gray-600">Rp250.000</p>
+              <button
+                onclick="addToCart()"
+                class="w-7 h-7 flex items-center justify-center rounded-full bg-emerald-500 text-white hover:bg-emerald-600 transition text-xs"
+              >
+                <i class="fa-solid fa-plus"></i>
+              </button>
+            </div>
+            <div class="flex gap-2 mt-3">
+              <a
+                href="https://wa.me/6281234567890"
+                target="_blank"
+                class="flex-1 text-center px-2 py-1 bg-emerald-500 text-white rounded text-xs truncate hover:bg-emerald-600 transition"
+              >
+                <i class="fab fa-whatsapp"></i> WhatsApp
+              </a>
+              <a
+                href="https://shopee.co.id"
+                target="_blank"
+                class="flex-1 text-center px-2 py-1 bg-orange-500 text-white rounded text-xs truncate hover:bg-orange-600 transition"
+              >
+                <i class="fa-solid fa-bag-shopping"></i> Shopee
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div
+          data-category="Sepatu"
+          class="product bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden"
+        >
+          <img
+            src="https://atmos-kl.com/pub/media/catalog/product/cache/4871dfb01b7b5ad14f69bb7366654f16/l/4/l47737400_01.jpg"
+            alt="Sepatu Salomon"
+            class="w-full aspect-square object-cover"
+            loading="lazy"
+          />
+          <div class="p-3">
+            <h3 class="text-sm font-semibold line-clamp-1">Sepatu Salomon</h3>
+            <!-- Harga & Tombol + sejajar -->
+            <div class="flex items-center justify-between mt-1">
+              <p class="text-sm text-gray-600">Rp250.000</p>
+              <button
+                onclick="addToCart()"
+                class="w-7 h-7 flex items-center justify-center rounded-full bg-emerald-500 text-white hover:bg-emerald-600 transition text-xs"
+              >
+                <i class="fa-solid fa-plus"></i>
+              </button>
+            </div>
+            <div class="flex gap-2 mt-3">
+              <a
+                href="https://wa.me/6281234567890"
+                target="_blank"
+                class="flex-1 text-center px-2 py-1 bg-emerald-500 text-white rounded text-xs truncate hover:bg-emerald-600 transition"
+              >
+                <i class="fab fa-whatsapp"></i> WhatsApp
+              </a>
+              <a
+                href="https://shopee.co.id"
+                target="_blank"
+                class="flex-1 text-center px-2 py-1 bg-orange-500 text-white rounded text-xs truncate hover:bg-orange-600 transition"
+              >
+                <i class="fa-solid fa-bag-shopping"></i> Shopee
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div
+          data-category="Pakaian"
+          class="product bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden"
+        >
+          <img
+            src="https://image.uniqlo.com/UQ/ST3/AsianCommon/imagesgoods/456013/sub/goods_456013_sub14_3x4.jpg?width=494"
+            alt="Kaos Cotton"
+            class="w-full aspect-square object-cover"
+            loading="lazy"
+          />
+          <div class="p-3">
+            <h3 class="text-sm font-semibold line-clamp-1">Kaos Cotton</h3>
+            <!-- Harga & Tombol + sejajar -->
+            <div class="flex items-center justify-between mt-1">
+              <p class="text-sm text-gray-600">Rp250.000</p>
+              <button
+                onclick="addToCart()"
+                class="w-7 h-7 flex items-center justify-center rounded-full bg-emerald-500 text-white hover:bg-emerald-600 transition text-xs"
+              >
+                <i class="fa-solid fa-plus"></i>
+              </button>
+            </div>
+            <div class="flex gap-2 mt-3">
+              <a
+                href="https://wa.me/6281234567890"
+                target="_blank"
+                class="flex-1 text-center px-2 py-1 bg-emerald-500 text-white rounded text-xs truncate hover:bg-emerald-600 transition"
+              >
+                <i class="fab fa-whatsapp"></i> WhatsApp
+              </a>
+              <a
+                href="https://shopee.co.id"
+                target="_blank"
+                class="flex-1 text-center px-2 py-1 bg-orange-500 text-white rounded text-xs truncate hover:bg-orange-600 transition"
+              >
+                <i class="fa-solid fa-bag-shopping"></i> Shopee
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div
+          data-category="Aksesoris"
+          class="product bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden"
+        >
+          <img
+            src="https://contents.mediadecathlon.com/p2816225/k$15d487291a2fb005b0d8499b981e71b8/picture.jpg?format=auto&f=3000x0"
+            alt="Padel Wilson"
+            class="w-full aspect-square object-cover"
+            loading="lazy"
+          />
+          <div class="p-3">
+            <h3 class="text-sm font-semibold line-clamp-1">Padel Wilson</h3>
+            <!-- Harga & Tombol + sejajar -->
+            <div class="flex items-center justify-between mt-1">
+              <p class="text-sm text-gray-600">Rp250.000</p>
+              <button
+                onclick="addToCart()"
+                class="w-7 h-7 flex items-center justify-center rounded-full bg-emerald-500 text-white hover:bg-emerald-600 transition text-xs"
+              >
+                <i class="fa-solid fa-plus"></i>
+              </button>
+            </div>
+            <div class="flex gap-2 mt-3">
+              <a
+                href="https://wa.me/6281234567890"
+                target="_blank"
+                class="flex-1 text-center px-2 py-1 bg-emerald-500 text-white rounded text-xs truncate hover:bg-emerald-600 transition"
+              >
+                <i class="fab fa-whatsapp"></i> WhatsApp
+              </a>
+              <a
+                href="https://shopee.co.id"
+                target="_blank"
+                class="flex-1 text-center px-2 py-1 bg-orange-500 text-white rounded text-xs truncate hover:bg-orange-600 transition"
+              >
+                <i class="fa-solid fa-bag-shopping"></i> Shopee
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div
+          data-category="Rok"
+          class="product bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden"
+        >
+          <img
+            src="https://d29c1z66frfv6c.cloudfront.net/pub/media/catalog/product/zoom/d61c5e139d71455e2bdf6af3bf26bded2fd058de_xxl-1.jpg"
+            alt="Rok H&M"
+            class="w-full aspect-square object-cover"
+            loading="lazy"
+          />
+          <div class="p-3">
+            <h3 class="text-sm font-semibold line-clamp-1">Rok H&M</h3>
+            <!-- Harga & Tombol + sejajar -->
+            <div class="flex items-center justify-between mt-1">
+              <p class="text-sm text-gray-600">Rp250.000</p>
+              <button
+                onclick="addToCart()"
+                class="w-7 h-7 flex items-center justify-center rounded-full bg-emerald-500 text-white hover:bg-emerald-600 transition text-xs"
+              >
+                <i class="fa-solid fa-plus"></i>
+              </button>
+            </div>
+            <div class="flex gap-2 mt-3">
+              <a
+                href="https://wa.me/6281234567890"
+                target="_blank"
+                class="flex-1 text-center px-2 py-1 bg-emerald-500 text-white rounded text-xs truncate hover:bg-emerald-600 transition"
+              >
+                <i class="fab fa-whatsapp"></i> WhatsApp
+              </a>
+              <a
+                href="https://shopee.co.id"
+                target="_blank"
+                class="flex-1 text-center px-2 py-1 bg-orange-500 text-white rounded text-xs truncate hover:bg-orange-600 transition"
+              >
+                <i class="fa-solid fa-bag-shopping"></i> Shopee
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-200 bg-white mt-10">
+      <div
+        class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-2 md:grid-cols-4 gap-8 text-sm"
+      >
+        <!-- Brand -->
+        <div class="col-span-2 md:col-span-1">
+          <div class="flex items-center gap-2 mb-3">
+            <i class="fa-solid fa-bag-shopping text-emerald-600 text-xl"></i>
+            <span class="text-lg font-bold text-gray-800">RachaEndless</span>
+          </div>
+          <p class="text-gray-600 text-sm leading-relaxed">
+            Temukan fashion preloved favoritmu dengan harga ramah kantong dan
+            kualitas terbaik. 🌿✨
+          </p>
+        </div>
+
+        <!-- Kategori -->
+        <div>
+          <h4 class="font-semibold mb-3 text-gray-800">Kategori</h4>
+          <ul class="space-y-2 text-gray-600">
+            <li><a href="#" class="hover:text-emerald-600">👕 Pakaian</a></li>
+            <li><a href="#" class="hover:text-emerald-600">🧥 Jaket</a></li>
+            <li><a href="#" class="hover:text-emerald-600">👖 Celana</a></li>
+            <li><a href="#" class="hover:text-emerald-600">👟 Sepatu</a></li>
+          </ul>
+        </div>
+
+        <!-- Bantuan -->
+        <div>
+          <h4 class="font-semibold mb-3 text-gray-800">Bantuan</h4>
+          <ul class="space-y-2 text-gray-600">
+            <li>
+              <a
+                href="#"
+                class="hover:text-emerald-600"
+                data-popup="cara-belanja"
+              >
+                📦 Cara Belanja
+              </a>
+            </li>
+            <li>
+              <a href="#" class="hover:text-emerald-600" data-popup="faq"
+                >❓ FAQ</a
+              >
+            </li>
+            <li>
+              <a href="#" class="hover:text-emerald-600" data-popup="kontak">
+                📞 Kontak Kami
+              </a>
+            </li>
+            <li>
+              <a href="#" class="hover:text-emerald-600" data-popup="privasi">
+                🔒 Kebijakan Privasi
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Tempat inject popup -->
+        <div id="popup-container"></div>
+
+        <!-- Newsletter & Sosial -->
+        <div class="col-span-2 md:col-span-1">
+          <h4 class="font-semibold mb-3 text-gray-800">Stay Connected</h4>
+          <p class="text-gray-600 text-sm mb-3">
+            Dapatkan update fashion terbaru langsung ke email kamu.
+          </p>
+          <form class="flex gap-2 mb-4">
+            <input
+              type="email"
+              placeholder="Email kamu..."
+              class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none"
+            />
+            <button
+              type="submit"
+              class="px-4 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700"
+            >
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </form>
+          <div class="flex gap-4 text-gray-600 text-lg">
+            <a href="#" class="hover:text-emerald-600"
+              ><i class="fa-brands fa-instagram"></i
+            ></a>
+            <a href="#" class="hover:text-emerald-600"
+              ><i class="fa-brands fa-facebook"></i
+            ></a>
+            <a href="#" class="hover:text-emerald-600"
+              ><i class="fa-brands fa-x-twitter"></i
+            ></a>
+            <a href="#" class="hover:text-emerald-600"
+              ><i class="fa-brands fa-tiktok"></i
+            ></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom -->
+      <div
+        class="text-center text-xs text-gray-500 py-4 border-t border-gray-200"
+      >
+        © 2025 <span class="font-semibold text-gray-700">RachaEndless</span>.
+        All rights reserved.
+      </div>
+    </footer>
+
+    <!-- Bottom Nav (Mobile) -->
+    <nav
+      class="fixed bottom-0 inset-x-0 bg-white border-t border-gray-200 flex justify-around py-2 text-sm text-gray-600 md:hidden"
+    >
+      <a href="#" class="flex flex-col items-center text-emerald-600">
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
+      </a>
+      <a href="#" class="flex flex-col items-center">
+        <i class="fa-solid fa-layer-group"></i>
+        <span>Kategori</span>
+      </a>
+      <!-- Icon Favorit -->
+      <a
+        href="#"
+        class="flex flex-col items-center relative"
+        onclick="document.getElementById('popup-favorite').style.display='flex'"
+      >
+        <i class="fa-regular fa-heart"></i>
+        <span>Favorit</span>
+      </a>
+
+      <!-- Popup Favorit -->
+      <div
+        id="popup-favorite"
+        class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50 hidden"
+      >
+        <div
+          class="bg-white rounded-3xl shadow-2xl w-11/12 max-w-md p-6 transform scale-100"
+        >
+          <!-- Header -->
+          <h2 class="text-2xl font-extrabold text-emerald-600 mb-4 text-center">
+            💖 Favorit
+          </h2>
+
+          <!-- Content -->
+          <p class="text-gray-700 text-center text-sm sm:text-base">
+            You're my favorite, Ana. I swear to God 💌
+          </p>
+
+          <!-- Close Button -->
+          <button
+            class="mt-6 w-full py-3 bg-gradient-to-r from-emerald-500 to-emerald-600 text-white font-semibold rounded-xl shadow-lg hover:from-emerald-600 hover:to-emerald-700 transition-all flex items-center justify-center gap-2"
+            onclick="document.getElementById('popup-favorite').style.display='none'"
+          >
+            <i class="fa-solid fa-xmark"></i> Tutup
+          </button>
+        </div>
+      </div>
+
+      <!-- Icon Akun -->
+      <a
+        href="#"
+        class="flex flex-col items-center"
+        onclick="document.getElementById('popup-users').style.display='flex'"
+      >
+        <i class="fa-regular fa-user"></i>
+        <span>Akun</span>
+      </a>
+
+      <!-- Popup Akun -->
+      <div
+        id="popup-users"
+        class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50 hidden"
+      >
+        <div
+          class="bg-white rounded-3xl shadow-2xl w-11/12 max-w-md p-6 transform scale-100"
+        >
+          <!-- Header -->
+          <h2 class="text-2xl font-extrabold text-emerald-600 mb-4 text-center">
+            👤 Akun
+          </h2>
+
+          <!-- Content -->
+          <p class="text-gray-700 text-center text-sm sm:text-base">
+            HAHA BELUM PUNYA AKUN GAES 😅
+          </p>
+
+          <!-- Close Button -->
+          <button
+            class="mt-6 w-full py-3 bg-gradient-to-r from-emerald-500 to-emerald-600 text-white font-semibold rounded-xl shadow-lg hover:from-emerald-600 hover:to-emerald-700 transition-all flex items-center justify-center gap-2"
+            onclick="document.getElementById('popup-users').style.display='none'"
+          >
+            <i class="fa-solid fa-xmark"></i> Tutup
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Script Filter -->
+    <script>
+      const buttons = document.querySelectorAll("#category-buttons button");
+      const products = document.querySelectorAll(".product");
+
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const category = btn.getAttribute("data-category");
+
+          // highlight active button
+          buttons.forEach((b) =>
+            b.classList.remove(
+              "bg-emerald-100",
+              "text-emerald-700",
+              "font-medium"
+            )
+          );
+          btn.classList.add(
+            "bg-emerald-100",
+            "text-emerald-700",
+            "font-medium"
+          );
+
+          products.forEach((product) => {
+            if (category === "all" || product.dataset.category === category) {
+              product.style.display = "block";
+            } else {
+              product.style.display = "none";
+            }
+          });
+        });
+      });
+
+      // jumlah produk diklik
+      let cartCount = 0;
+      function addToCart() {
+        cartCount++;
+        document.getElementById("cartCount").textContent = cartCount;
+      }
+
+      // popup bantuan - footer
+      document.querySelectorAll("[data-popup]").forEach((link) => {
+        link.addEventListener("click", async (e) => {
+          e.preventDefault();
+          const popupName = link.getAttribute("data-popup");
+          // Ambil file popup sesuai nama
+          const response = await fetch(`popups/${popupName}.html`);
+          const html = await response.text();
+          document.getElementById("popup-container").innerHTML = html;
+
+          // Tampilkan popup
+          document.getElementById("popup-modal").classList.remove("hidden");
+        });
+      });
+    </script>
+  </body>
+</html>

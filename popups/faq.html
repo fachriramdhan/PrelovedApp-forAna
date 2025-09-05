@@ -1,0 +1,47 @@
+<!-- Popup Modal FAQ -->
+<div
+  id="popup-modal"
+  class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50"
+>
+  <div
+    class="bg-white rounded-3xl shadow-2xl w-11/12 max-w-md p-6 transform scale-100"
+  >
+    <!-- Header -->
+    <h2 class="text-2xl font-extrabold text-emerald-600 mb-4 text-center">
+      ❓ FAQ
+    </h2>
+
+    <!-- Content -->
+    <div class="text-gray-700 space-y-3 text-sm sm:text-base">
+      <p>
+        <span class="font-semibold">Q1:</span> Bagaimana cara membayar pesanan?
+      </p>
+      <p>
+        <span class="font-semibold">A1:</span> Klik tombol WhatsApp atau Shopee
+        dan ikuti instruksi pembayaran.
+      </p>
+
+      <p><span class="font-semibold">Q2:</span> Apakah ada garansi produk?</p>
+      <p>
+        <span class="font-semibold">A2:</span> Semua produk preloved diperiksa
+        kualitasnya, tapi tidak ada garansi resmi.
+      </p>
+
+      <p>
+        <span class="font-semibold">Q3:</span> Berapa lama pengiriman barang?
+      </p>
+      <p>
+        <span class="font-semibold">A3:</span> Pengiriman biasanya 2–5 hari
+        kerja tergantung lokasi.
+      </p>
+    </div>
+
+    <!-- Close Button -->
+    <button
+      class="mt-6 w-full py-3 bg-gradient-to-r from-emerald-500 to-emerald-600 text-white font-semibold rounded-xl shadow-lg hover:from-emerald-600 hover:to-emerald-700 transition-all flex items-center justify-center gap-2"
+      onclick="document.getElementById('popup-modal').style.display='none'"
+    >
+      <i class="fa-solid fa-xmark"></i> Tutup
+    </button>
+  </div>
+</div>
