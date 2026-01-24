@@ -68,9 +68,10 @@ Project ini dibuat untuk:
 │   ├── kontak.html
 │   └── privasi.html
 └── README.md
+```
 
 ---
-Penjelasan singkat:
+## Penjelasan singkat:
 
 index.html
 File utama website (navbar, banner, katalog produk, footer, popup, script).
@@ -83,7 +84,7 @@ Dokumentasi project.
 
 ---
 
-🚀 Cara Menjalankan Project
+## 🚀 Cara Menjalankan Project
 Opsi 1 — Langsung di Browser
 Download / clone repository
 Buka file index.html
